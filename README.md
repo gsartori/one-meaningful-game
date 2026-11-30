@@ -57,7 +57,7 @@ Only one collection can be installed at a time, but you can create as many colle
    roms/<core>/
    ```
 
-   The folder name must match the RetroArch core library name **without** `_libretro.so`.
+   The folder name should match the RetroArch core library name **without** `_libretro.so`. Spaces in folder names are converted to underscores when looking up the core.
 
    For example:
 
@@ -70,9 +70,9 @@ Only one collection can be installed at a time, but you can create as many colle
 
    Any installed RetroArch core can be used without changing the scripts. See here for a list of available cores: https://buildbot.libretro.com/nightly/linux/x86_64/latest/
 
-   The launcher currently supports `.zip` and `.ZIP` files, so the main game must be playable from a ZIP archive using the selected core.
+   The launcher supports `.zip` archives and common PlayStation disc formats: `.cue`, `.chd`, `.pbp`, `.iso`, `.m3u`, and `.ccd` (extension matching is case-insensitive). For a BIN/CUE game, keep the `.cue` and its referenced track files together; the launcher starts the `.cue` file. The selected core must support the format.
 
-   Required BIOS files and other core resources must also be present on the console.
+   Put the BIOS files required by your cores in `roms/bios/` inside the collection. OMG installs that folder at `/roms/omg/roms/bios`, which RetroArch uses as its system/BIOS directory. The launcher excludes this folder when selecting games. BIOS filenames and requirements depend on the core; use the core's documentation.
 
    For compatibility with older collections, `mame2003` also selects `mame2003_plus_libretro.so`.
 

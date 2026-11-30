@@ -48,6 +48,7 @@ RETROARCH_CONFIG="${CONFIG_DIR}/retroarch.cfg"
 
 # ROM root
 ROM_ROOT="${OMG_ROMS_DIR}/roms"
+BIOS_DIR="${ROM_ROOT}/bios"
 
 # ------------------------------------------------------------
 # RetroArch
@@ -121,6 +122,9 @@ select_core()
             ;;
     esac
 
+    # Core library filenames use underscores, even if the ROM folder has spaces.
+    CORE_NAME="${CORE_NAME// /_}"
+
     CORE="${CORE_DIR}/${CORE_NAME}_libretro.so"
     log "ROM core directory: ${ROM_PATH%%/*}"
     log "Using core: $CORE"
@@ -135,17 +139,20 @@ is_valid_rom()
 {
     local FILE="$1"
     local BASENAME
+    local LOWERCASE_BASENAME
 
     BASENAME=$(basename "$FILE")
+    LOWERCASE_BASENAME="${BASENAME,,}"
 
     # Neo Geo BIOS archives must not be selected as games.
-    if [ "${BASENAME,,}" = "neogeo.zip" ]; then
+    if [ "$LOWERCASE_BASENAME" = "neogeo.zip" ]; then
         return 1
     fi
 
-    # Only ZIP files are valid ROMs.
-    case "$BASENAME" in
-        *.zip|*.ZIP)
+    # Accept ZIP archives and common PlayStation disc/image formats.
+    # For BIN/CUE games, select the CUE sheet so track layout is preserved.
+    case "$LOWERCASE_BASENAME" in
+        *.zip|*.cue|*.chd|*.pbp|*.iso|*.m3u|*.ccd)
             ;;
         *)
             return 1
@@ -178,6 +185,7 @@ find_first_rom()
 
     done < <(
         find "$ROM_ROOT" \
+            -path "$BIOS_DIR" -prune -o \
             -mindepth 2 -maxdepth 2 \
             -not -path "$ROM_ROOT/.*/*" \
             -type f \
@@ -463,7 +471,7 @@ log "ROM selection completed after $(elapsed)."
 if [ -z "$ROM" ]; then
     error "No ROM found."
     error "Searched:"
-    error "$ROM_ROOT/<core>/*.zip"
+    error "$ROM_ROOT/<core>/ (supported ROM files)"
     exit 1
 fi
 
