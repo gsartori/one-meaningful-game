@@ -1,3 +1,4 @@
-Copy here the FBNEO ROMs:
+Copy the FBNeo game ROM here:
 - magdrop2.zip
-- neogeo.zip
+
+Put the shared BIOS set in roms/bios/neogeo.zip.

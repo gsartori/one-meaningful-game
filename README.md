@@ -27,10 +27,9 @@ You create an **OMG collection** containing:
 - one main game;
 - optionally, two or three side games;
 - optionally, a custom boot logo;
-- optionally, a custom low-battery image;
-- the RetroArch configuration required by the collection.
+- optionally, a custom low-battery image.
 
-The collection can contain games from different systems and cores.
+The collection can contain games from different systems and cores. OMG and RetroArch settings are stored separately on the SD card's `BOOT/omg/config/` folder.
 
 - **First boot:** your main game is launched.
 - **Each subsequent reboot:** one of the optional side games is selected sequentially.
@@ -62,7 +61,7 @@ Only one collection can be installed at a time, but you can create as many colle
    For example:
 
    | ROM folder            | RetroArch core              |
-      | --------------------- | --------------------------- |
+   | --------------------- | --------------------------- |
    | `roms/fbneo/`         | `fbneo_libretro.so`         |
    | `roms/mame2003_plus/` | `mame2003_plus_libretro.so` |
    | `roms/snes9x/`        | `snes9x_libretro.so`        |
@@ -72,7 +71,8 @@ Only one collection can be installed at a time, but you can create as many colle
 
    The launcher supports `.zip` archives and common PlayStation disc formats: `.cue`, `.chd`, `.pbp`, `.iso`, `.m3u`, and `.ccd` (extension matching is case-insensitive). For a BIN/CUE game, keep the `.cue` and its referenced track files together; the launcher starts the `.cue` file. The selected core must support the format.
 
-   Put the BIOS files required by your cores in `roms/bios/` inside the collection. OMG installs that folder at `/roms/omg/roms/bios`, which RetroArch uses as its system/BIOS directory. The launcher excludes this folder when selecting games. BIOS filenames and requirements depend on the core; use the core's documentation.
+   > [!IMPORTANT]
+   > Put BIOS files for all systems and cores under `roms/bios/` inside the collection. After installation, this is `/roms/omg/roms/bios/`, RetroArch's system directory. The launcher skips this folder when selecting games. Follow each core's documentation for required filenames and any core-specific subfolder.
 
    For compatibility with older collections, `mame2003` also selects `mame2003_plus_libretro.so`.
 
@@ -100,6 +100,8 @@ Only one collection can be installed at a time, but you can create as many colle
    | `enable_logging` | When `true`, writes OMG activity and error messages to `BOOT/omg/logs/omg.log`. | `false` |
 
    Boolean options use lowercase `true` or `false`.
+
+   OMG reads `omg.cfg`, `retroarch.cfg`, and `retroarch-core-options.cfg` directly from `BOOT/omg/config/`. Edit these files on the BOOT partition; OMG does not copy them to EASYROMS.
 
 5. **Optional:** add side games to:
 

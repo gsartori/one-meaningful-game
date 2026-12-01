@@ -1,3 +1,4 @@
-Place the BIOS files required by your RetroArch cores in this folder.
+Place BIOS files for all systems and RetroArch cores in this folder.
 
-This folder is installed as /roms/omg/roms/bios and is configured as RetroArch's system/BIOS directory. BIOS filenames and requirements vary by core; see the core's documentation.
+OMG installs this folder as /roms/omg/roms/bios, RetroArch's system directory. Required filenames and any core-specific subfolders vary by core; check the core's documentation.
+

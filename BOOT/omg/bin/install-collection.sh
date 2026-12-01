@@ -34,9 +34,6 @@ OMG_ROMS_DIR="/roms/omg"
 LOG_DIR="${OMG_DIR}/logs"
 LOG_FILE="${LOG_DIR}/omg.log"
 
-# RetroArch configuration
-CONFIG_DIR="${OMG_ROMS_DIR}/config"
-
 # ROMs
 ROM_DIR="${OMG_ROMS_DIR}/roms"
 
@@ -75,19 +72,6 @@ init_logging "INSTALL-COLLECTION"
 # ------------------------------------------------------------
 # Useful functions
 # ------------------------------------------------------------
-copy_folder()
-{
-    local SRC="$1"
-    local DST="$2"
-
-    rsync -r \
-        --no-owner \
-        --no-group \
-        --no-perms \
-        --exclude='.*' \
-        "$SRC/" "$DST/"
-}
-
 # ------------------------------------------------------------
 # Timing
 # ------------------------------------------------------------
@@ -98,7 +82,6 @@ START_TIME=$(date +%s%3N)
 # ------------------------------------------------------------
 mkdir -p "$OMG_ROMS_DIR"
 mkdir -p "$LOG_DIR"
-mkdir -p "$CONFIG_DIR"
 mkdir -p "$ROM_DIR"
 
 # ------------------------------------------------------------
@@ -114,7 +97,6 @@ log "OMG_ROMS_DIR=$OMG_ROMS_DIR"
 log "COLLECTION_DIR=$COLLECTION_DIR"
 log "ROM_DIR=$ROM_DIR"
 log "LOG_DIR=$LOG_DIR"
-log "CONFIG_DIR=$CONFIG_DIR"
 log "RANDOM_INDEX_FILE=$RANDOM_INDEX_FILE"
 
 # ------------------------------------------------------------
@@ -306,31 +288,9 @@ if ! echo "0" > "$RANDOM_INDEX_FILE"; then
 fi
 
 # ------------------------------------------------------------
-# Custom OMG configuration
-# ------------------------------------------------------------
-OMG_BOOT_CONFIG_DIR="${OMG_DIR}/config"
-
-log "Installing custom OMG configuration files."
-
-if [ -d "$OMG_BOOT_CONFIG_DIR" ]; then
-
-    log "Copying custom configuration:"
-    log "$OMG_BOOT_CONFIG_DIR -> $CONFIG_DIR"
-
-    copy_folder "$OMG_BOOT_CONFIG_DIR" "$CONFIG_DIR"
-else
-    error "OMG configuration directory not found:"
-    error "$OMG_BOOT_CONFIG_DIR"
-    exit 1
-fi
-
-# ------------------------------------------------------------
-# Sync configuration
+# Sync installation data
 # ------------------------------------------------------------
 sync
-
-log "OMG configuration installed:"
-log "$CONFIG_DIR"
 
 # ------------------------------------------------------------
 # Installation flag
@@ -376,9 +336,6 @@ if [ -f "$LOW_BATTERY" ]; then
 else
     log "Not installed / existing image preserved"
 fi
-
-log "OMG configuration:"
-log "$CONFIG_DIR"
 
 log "Installation flag:"
 log "$INSTALLED_FLAG"

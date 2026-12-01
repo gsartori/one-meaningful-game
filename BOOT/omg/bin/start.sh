@@ -43,8 +43,7 @@ LOG_DIR="${OMG_DIR}/logs"
 LOG_FILE="${LOG_DIR}/omg.log"
 
 # RetroArch configuration
-CONFIG_DIR="${OMG_ROMS_DIR}/config"
-RETROARCH_CONFIG="${CONFIG_DIR}/retroarch.cfg"
+RETROARCH_CONFIG="${BOOT_DIR}/omg/config/retroarch.cfg"
 
 # ROM root
 ROM_ROOT="${OMG_ROMS_DIR}/roms"
@@ -141,13 +140,15 @@ is_valid_rom()
     local BASENAME
     local LOWERCASE_BASENAME
 
+    # BIOS files are system assets, not launchable games.
+    case "$FILE" in
+        "$BIOS_DIR"/*)
+            return 1
+            ;;
+    esac
+
     BASENAME=$(basename "$FILE")
     LOWERCASE_BASENAME="${BASENAME,,}"
-
-    # Neo Geo BIOS archives must not be selected as games.
-    if [ "$LOWERCASE_BASENAME" = "neogeo.zip" ]; then
-        return 1
-    fi
 
     # Accept ZIP archives and common PlayStation disc/image formats.
     # For BIN/CUE games, select the CUE sheet so track layout is preserved.
@@ -326,7 +327,7 @@ log "BOOT_COUNT_FILE=$BOOT_COUNT_FILE"
 log "RANDOM_INDEX_FILE=$RANDOM_INDEX_FILE"
 
 log "LOG_DIR=$LOG_DIR"
-log "CONFIG_DIR=$CONFIG_DIR"
+log "RETROARCH_CONFIG=$RETROARCH_CONFIG"
 
 log "ROM_ROOT=$ROM_ROOT"
 
